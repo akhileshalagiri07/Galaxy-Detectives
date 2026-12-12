@@ -1,0 +1,371 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>Galaxy Detectives Hub</title><meta name="claude:search" content="A program website for Galaxy Detectives, a four-day galaxy evolution course for 8th graders, with a slot on the syllabus, every lesson plan and the punchcard for an uploaded file and a link to its Google Doc or Canva design. Visitors preview each file on the page and open the live document; the owner switches on edit mode to upload files, paste links, change text and save. It is black with white text, and every page opens on a full-width space photo with the page title over it. Also a curriculum hub, lesson plan library or teacher resource site."><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="css">
+/* VOICE everyday: a learning site for students and teachers
+   IDEA an observatory field guide where blue means a galaxy is still making stars and red means it has stopped
+   PICTURE every page opens on a full-width space photo with its title over it (home centered, other pages lower left); each document slot is a framed plate with its preview and a link to the live file
+   COLOUR black ground, white words, greys for lines and secondary text; yellow only for edit mode
+   TYPE Montserrat throughout
+   LAYOUT laptop: nav bar, title over full-width life band, day cards beneath; phone: stacked, nav scrolls sideways */
+:root{color-scheme:dark;--bg:#000;--panel:#0d0d0d;--line:#2b2b2b;--ink:#fff;--soft:#cfcfcf;--blue:#fff;--red:#fff;--violet:#fff;--edit:#ffd24d}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#000;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;height:60px}
+.brand{font:800 24px/1 Montserrat,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand{display:block;flex:none}.brand img{display:block;height:48px;width:auto;max-width:none}
+@media(max-width:600px){.brand img{height:30px}}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:8px 11px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--panel)}
+nav a.on{color:var(--ink);background:#1a1a1a;box-shadow:inset 0 -2px 0 #fff}
+h1,h2{font-family:Montserrat,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px}
+.lede{font-size:18px;color:var(--soft);max-width:62ch;display:block;margin-top:14px}
+a{color:var(--ink);text-underline-offset:3px}
+.fig{position:relative;height:clamp(220px,28vw,320px);margin-top:24px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#1a2150,#0b0e20 70%)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;display:grid;place-items:center;text-align:center;height:clamp(440px,55vw,calc(100svh - 61px));overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#161616,#000 70%)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(0,0,0,.6),transparent 70%),linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,#000)}
+.hero-in{position:relative;z-index:2;max-width:1080px;padding:0 max(5vw,16px)}
+.hero h1{font-size:clamp(40px,7.5vw,92px);line-height:1;letter-spacing:.02em;text-shadow:0 2px 28px rgba(0,0,0,.75)}
+.hero .lede{margin:18px auto 0;max-width:46ch;color:#fff;font-size:clamp(16px,1.9vw,21px);line-height:1.5;text-shadow:0 1px 14px rgba(0,0,0,.95)}
+.hero .credit{position:absolute;z-index:2;right:max(5vw,16px);bottom:12px;left:max(5vw,16px);margin:0;font-size:12px;line-height:1.4;color:#d4d4d4;text-align:right;text-shadow:0 1px 6px #000}
+.hero.page{place-items:end stretch;text-align:left;height:clamp(380px,50vw,calc(100svh - 61px))}
+.hero.page::before{background:linear-gradient(to right,rgba(0,0,0,.65),rgba(0,0,0,0) 65%),linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0) 28%,rgba(0,0,0,.25) 60%,#000)}
+.hero.page .hero-in{max-width:none;width:100%;padding:0 max(5vw,16px) clamp(52px,6vw,80px)}
+.hero.page h1{font-size:clamp(40px,6.5vw,80px);letter-spacing:-.01em}
+.hero.page .lede{margin:16px 0 0;max-width:56ch}
+.kicker{display:block;font-size:15px;font-weight:600;letter-spacing:.04em;margin:0 0 10px;text-shadow:0 1px 10px #000}
+.hup{position:absolute;z-index:3;top:14px;right:max(5vw,16px);display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100% - 32px);background:rgba(0,0,0,.78);border:1px dashed var(--edit);border-radius:10px;padding:8px 12px;color:var(--edit);font-size:13px;text-align:left}
+.hup input{width:auto;max-width:15em;font-size:13px;padding:4px}
+.hup .del{margin:0}
+@media(max-width:600px){.hero .credit{text-align:center}.hero.page .hero-in{padding-bottom:64px}}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.stage{display:block;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;position:relative}
+a.stage:hover{border-color:#fff}
+.stage b{display:block;font:800 22px/1.1 Montserrat,sans-serif;margin-bottom:4px}
+.stage small{color:var(--soft);font-size:14px;line-height:1.4;display:block}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card+.card{margin-top:16px}
+ul,ol{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:14px}
+td:first-child{font-weight:600}
+.myst{border-left:3px solid var(--violet);padding:4px 0 4px 16px;margin-bottom:14px}
+.lp{max-width:72ch}.lp>h2{margin-top:44px}.lp>h2:first-child{margin-top:0}.lp p{margin:0 0 14px;line-height:1.6}.lp>h3{margin:26px 0 10px}.lp h3.actname{font-size:20px;margin:0 0 10px}.lp ol li,.lp ul li{line-height:1.55}.lp ol ul{margin:8px 0 4px}.lp .card.key{margin-top:24px}.lp .card.key li{margin-bottom:8px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:18px 0 6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.meta div.wide{grid-column:1/-1}.meta dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}.meta dd{margin:0}
+@media (max-width:560px){.meta{grid-template-columns:1fr}}
+.myst.bonus{border-color:#555}
+.myst b{color:var(--violet)}
+.myst.bonus b{color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.slot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.prev{padding:14px}
+.pimg{display:block;width:100%;border-radius:10px;background:#fff}
+.pdf{display:block;width:100%;height:clamp(420px,72vh,800px);overflow-y:auto;border-radius:10px;background:#1c1c1c;padding:10px}.pdf canvas{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.25)}.pdf canvas+canvas{margin-top:10px}
+.pempty{display:grid;place-items:center;min-height:240px;border:2px dashed #3a3a3a;border-radius:10px;color:var(--soft);text-align:center;padding:20px}
+.fname{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--soft)}
+.fname span{overflow-wrap:anywhere}
+.up{margin-top:14px}
+.up input{width:100%;font-size:14px}
+.linkin{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;min-height:44px}
+.btn:hover{background:#d9d9d9}
+.btn.sec{background:none;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.sec:hover{border-color:#fff}
+.svc{font-size:13px;font-weight:600;color:var(--soft);display:block;margin-bottom:6px}
+.big{font:800 clamp(40px,6vw,56px)/1 Montserrat,sans-serif}
+button.ghost{background:none;border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+button.ghost:hover{border-color:#fff}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.inputs{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+label{font-size:14px;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:16px;width:110px}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+td input,td select{width:84px;padding:6px 8px}
+.total{position:sticky;top:80px}
+.total .big{color:var(--blue)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:#fff;font-weight:600}.miss{color:#8a8a8a}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-bottom:calc(clamp(24px,4vw,56px) + 72px)}
+#editbtn{border-color:var(--edit);color:var(--edit)}
+.editing [data-p]{outline:1px dashed color-mix(in srgb,var(--edit) 60%,transparent);outline-offset:3px;border-radius:3px;cursor:text;min-width:2ch;display:inline-block}
+.editing [data-p]:focus{outline:2px solid var(--edit);background:color-mix(in srgb,var(--edit) 8%,transparent)}
+.editing .lede[data-p],.editing p[data-p]{display:block}
+.url{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.add,.del{background:none;border:1px dashed var(--edit);color:var(--edit);border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+.add{padding:5px 12px;margin-top:8px}
+.del{padding:0 7px;margin-left:8px;line-height:20px;vertical-align:middle}
+.stage .del{position:absolute;top:8px;right:8px;margin:0}
+#editbar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#1d1a0a;border-top:2px solid var(--edit);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+#editbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#editbar p{margin:0;flex:1;min-width:14em;font-size:14px}
+#save{background:var(--edit);color:#1d1a0a;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+#save:disabled{opacity:.6;cursor:default}
+@media(max-width:860px){.slot,.cols,.calc{grid-template-columns:minmax(0,1fr)}.total{position:static}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bar{gap:10px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:600}.pdf{height:60vh}}
+</style><div id="shell"><p style="padding:24px">Loading Galaxy Detectives…</p></div><script type="application/json" id="gd-data">{"footer":"Galaxy Detectives - A four-day educational program on galaxy evolution by Akhilesh Alagiri","heroes":{"home":{"img":"assets/home-banner.webp","alt":"Webb's First Deep Field: thousands of white, orange and red galaxies on black, with stretched arcs of light around a bright galaxy cluster at the center","credit":"Webb's First Deep Field, imaged by the James Webb Space Telescope. Credit: NASA, ESA, CSA, STScI"},"syllabus":{"img":"assets/syllabus-banner.webp","alt":"Webb telescope image of the Cosmic Cliffs: glowing orange clouds of gas and dust under a blue sky full of stars","credit":"Cosmic Cliffs in the Carina Nebula, imaged by the James Webb Space Telescope. Credit: NASA, ESA, CSA"},"day-1":{"img":"assets/day1-banner.webp","alt":"NASA diagram of the history of the universe: a widening cone from inflation through first particles, first nuclei, first light, first stars, galaxies and dark matter, dark energy, to today at 13.8 billion years","credit":"History of the Universe. Credit: NASA"},"day-2":{"img":"assets/day2-banner.jpg","alt":"A crowded field of galaxies, with large bright elliptical galaxies clustered near the center and thousands of smaller galaxies around them","credit":"Abell 3128 galaxy cluster, imaged by the Nancy Grace Roman Space Telescope. Credit: ESA/NASA"},"day-3":{"img":"assets/day3-banner.webp","alt":"Two spiral galaxies brushing past each other, their arms glowing red with dust and dotted with blue young stars","credit":"Galaxies IC 2163 and NGC 2207, imaged by the James Webb and Hubble space telescopes. Credit: NASA, ESA, CSA, STScI"},"day-4":{"img":"assets/day4-banner.webp","alt":"Stephan's Quintet: five galaxies close together, with glowing gas, curved tidal arms and a shock wave where they collide","credit":"Stephan's Quintet, imaged by the James Webb Space Telescope. Credit: NASA, ESA, CSA, STScI","pos":"50% 38%"},"punchcard":{"img":"","alt":"","credit":""},"materials":{"img":"","alt":"","credit":""},"sources":{"img":"","alt":"","credit":""}},"home":{"title":"Galaxy Detectives","lede":"A four-day program that follows a galaxy from its birth to the day it stops making stars, and stops at every case scientists haven't solved yet.","howTitle":"How the Program Works","how":["Each session of the program pairs a short lesson with a hands-on activity, then ends with a case study. Students use clues to understand and solve real open questions in galaxy evolution, the same way astrophysicists do.","Every student carries a Detective Punchcard. Concept spots are earned by answering checkpoint questions, while mystery spots are earned by pointing out an idea that does not seem right. By Day 4 the card shows how much of the story is still unsolved."],"each":["Hook: a striking image or question","Mini-lesson with slides","Hands-on activity","Case study and mystery","Punchcard checkpoint"],"colorNote":""},"syl":{"lede":"The full program syllabus: goals, schedule, standards and how students are assessed. Preview it here or open the live document.","file":{"url":"assets/syllabus.pdf","type":"application/pdf","name":"ISM Original Work Galaxy Evolution Syllabus.pdf"},"link":"https://docs.google.com/document/d/1VskvT8OHiNv1whkd5RPl4m92BLteB9vCNqWLYqbUDco/edit?usp=sharing"},"days":[{"title":"How Galaxies Form","short":"Gravity, gas and dark matter build the first galaxies","lede":"Gravity pulled hydrogen gas into clumps of dark matter to make the first stars and galaxies. Looking far away means looking back in time.","plan":{"file":{"url":"assets/day1-slideshow.pdf","type":"application/pdf","name":"How Galaxies Form Day 1.pdf"},"link":"https://canva.link/gpodqjunq69ri9s"},"targets":["I can explain how gravity, hydrogen gas and dark matter formed the first stars and galaxies.","I can explain redshift and why looking farther away means seeing the past.","I can describe a mystery about early galaxies and suggest an explanation."],"vocab":["Galaxy","Big Bang","Dark Matter","Dark Matter Halo","Redshift","Light-Year"],"lp":{"hook":"Hook the students with the James Webb Space Telescope Deep Field image, which captures a wide view of various galaxy clusters.","lesson":["Galaxies have formed from the beginning of the universe, where gas and dust are pulled into a cluster of mass predicted to be a dark matter halo. The gravity of the halo is so strong that it squeezes the gas, typically hydrogen, into the core of a star. Then the core gets dense and hot enough to fuse hydrogen into helium in nuclear fusion, which does two things: it releases energy and creates more elements. This influx of gas is crucial to the growth of galaxies because galaxies are ecosystems for stars to form. Also explain that dark matter is an invisible mass that astronomers discovered by noticing that galaxies spin faster than their visible mass would allow. This led to the theory of an invisible mass that is part of the galaxy, but the nature of dark matter is still unknown.","Redshift is the phenomenon where light waves are stretched over long distances, shifting the light closer to infrared on the electromagnetic spectrum. This allows astrophysicists to study galaxies as they were at a certain age in the universe. It also means that light from objects with a higher redshift is older, effectively allowing scientists to look back in time. Redshift also played a key part in discovering that the universe is expanding. Think about it like a police siren's pitch getting lower as it moves away from you: in the same sense, light is redshifted over increasing distances."],"act":{"name":"Cosmic Timeline and First Galaxies","intro":"Students build a cosmic timeline on a poster and mark key events, then use marbles as dark matter halos and clay pieces as gas to form galaxies.","link":["",""],"group":"3–4 students per poster","time":"About 25 minutes (15 for the timeline, 10 for the galaxies)","parts":[["Part 1: Cosmic Timeline",["Draw a long line across the poster. Label the left end “Big Bang, 13.8 billion years ago” and the right end “Today.”",["Show this list of events on the board or a slide. Students write each one on the line where they think it goes:",["First atoms form (about 380,000 years after the Big Bang)","The “dark ages” (no stars yet)","First stars (about 100–200 million years)","First galaxies (a few hundred million years)","Earliest galaxies JWST has seen (about 300 million years)","Milky Way forms","Sun and Earth form (about 4.6 billion years ago)"]],"Check each group's timeline and help them fix any events that are out of place."]],["Part 2: Forming the First Galaxies",["Near the “First galaxies” mark, place the marbles on the poster. Explain that the marbles stand for dark matter halos: invisible clumps that only add gravity.","Students roll the clay into small pieces to stand for hydrogen gas and scatter the pieces around the poster.","Students act as gravity. They slide the clay pieces toward the nearest marble and press them together around it. Each clump is a forming galaxy where stars will turn on.","Compare the marbles. The bigger marbles should pull in more “gas,” just as bigger halos grow bigger galaxies."]]],"key":["",[]]},"case":"JWST found galaxies that were very massive early on in the universe. Ask students why they think this is. Explain primordial black holes (PBHs) as dense objects that formed right as the universe formed and started growing almost immediately. PBHs are just one theory that proposes a physical explanation for this mystery.","wrap":{"text":"","link":["",""]}},"myst":[["Too Big, Too Early","JWST found early galaxies brighter and more massive than models predicted. One idea is that primordial black holes from the first second after the Big Bang acted as seeds, but they are still hypothetical."],["What is dark matter?","Galaxies spin too fast for the mass we can see, so something unseen adds gravity. No one knows what it is."]],"checks":["What force pulls gas together to form stars and galaxies?","Why is looking at a distant galaxy like looking back in time?","Why do scientists believe that dark matter exists?"],"mat":"Small poster board, markers, 3–4 marbles of different sizes, modeling clay"},{"title":"Shapes and Environment","short":"Sorting galaxies and mapping the cosmic web","lede":"Students sort real galaxies by shape and find out that where a galaxy lives in the cosmic web may change how many stars it forms.","plan":{"file":{"url":"assets/day2-slideshow.pdf","type":"application/pdf","name":"Shapes and Environment Day 2.pdf"},"link":"https://canva.link/kqd43y4e4a8xxwk"},"targets":["I can classify galaxies as spiral, elliptical, lenticular or irregular using Hubble's tuning fork.","I can explain how a galaxy's spin helps decide its shape.","I can describe the cosmic web and how a galaxy's neighborhood may affect it."],"vocab":["Spiral","Elliptical","Lenticular","Irregular","Tuning Fork Diagram","Cosmic Web","Filament","Cluster"],"lp":{"hook":"Hook the students by showing them four different types of galaxies and asking how they would classify them.","lesson":["Explain that Hubble's Tuning Fork sorts the shapes of galaxies depending on their inflow of gas and angular momentum, or how much they spin. Galaxies on the left are round and smooth with little spin, known as elliptical galaxies. The middle features disk-shaped (flat) galaxies with bulges that spin, called lenticulars. The right side features two variations of spiral galaxies, which both have spiral arms and are shaped like flat disks. The top right shows regular spirals, whose arms curve and extend from a round central bulge. Barred spirals, shown on the bottom, have spiral arms extending from a bulge that stretches out to be more oblong. These galaxies all collect gas and spin differently, leading to the variations in their shapes.","The environment of a galaxy is a big factor in its evolution. Galaxies are surrounded by gas, other galaxies, and invisible structures that form the universe. This is known as the cosmic web, a megastructure formed by dark matter that holds parts of the universe together. Filaments are individual strands of the web that galaxies can be located in. When massive galaxies were observed in filaments, they appeared to be quiescent, or not forming stars."],"act":{"name":"Tuning Fork Card Sort","intro":"A card sort on a poster of Hubble's Tuning Fork. Leave some irregular and merging galaxies as mysteries that do not seem to fit the tuning fork. Explain that galaxy classifications are not set in stone, since they are made by people, and mistakes happen because we observe objects at such far distances. Print out the slideshow of images and cut out the cards.","link":["Slideshow of Galaxy Images","https://canva.link/tnlj7o7ri4o8y31"],"group":"3–4 students per poster","time":"About 20 minutes","parts":[["Part 1: Draw the Tuning Fork",["Draw Hubble's tuning fork on the poster: a straight handle on the left that splits into two prongs on the right.","Label the handle “Ellipticals,” going from round on the left to more stretched-out ovals closer to the split.","Label the point where the handle splits “Lenticulars.”","Label the top prong “Regular spirals” and the bottom prong “Barred spirals.”","In an empty corner, draw a large question mark and label it “Mysteries.”"]],["Part 2: Sort the Galaxies",["Give each group a mixed stack of galaxy cards. Students look at each galaxy's shape and place it where they think it belongs on the tuning fork.","When a galaxy doesn't fit anywhere on the fork, such as an irregular or merging galaxy, students place it in the Mysteries corner.","Groups talk through any cards they disagree on before taping them down.","Check each poster and compare a few cards that different groups placed in different spots. Explain that galaxy classifications are made by people, so they are not set in stone, and mistakes happen because these galaxies are so far away."]]],"key":["",[]]},"case":"Galaxies near filaments were quenched, but the mechanism behind it is not clear. What about galaxies in clusters? Scientists are still researching these observations to make claims about why they happen.","wrap":{"text":"","link":["",""]}},"myst":[["Do cosmic highways starve galaxies?","Galaxies near filaments form fewer stars and hold less gas than similar isolated galaxies, possibly because they are cut off from fresh gas. Another study found the difference disappears when galaxies are matched carefully, so scientists still disagree."]],"checks":["What are the galaxies depicted on Hubble's tuning fork?","How does the spin of a galaxy affect its shape?","What is the cosmic web and what are the filaments within it?"],"mat":"Small poster board, markers, a set of printed galaxy cards (real telescope images, including a few irregular and merging galaxies)"},{"title":"Why Galaxies Stop Forming Stars","short":"Quenching: how a blue galaxy turns red","lede":"Galaxies stop forming stars, or quench, when they lose their cold gas or can't use it. Scientists think several causes work together.","plan":{"file":{"url":"assets/day3-slideshow.pdf","type":"application/pdf","name":"Why Galaxies Stop Forming Stars Day 3.pdf"},"link":"https://canva.link/m8grsyp0nujxhhv"},"targets":["I can explain why galaxies need cold gas to form stars.","I can describe at least two causes of quenching.","I can explain why quenched galaxies look red and star-forming galaxies look blue."],"vocab":["Quenching","Cold Gas","Active Galactic Cucleus (AGN)","Supermassive Black Hole","Ram Pressure Stripping","Starvation","Merger","Bulge"],"lp":{"hook":"Hook the students by showing two different galaxies at the same redshift and asking which one is more likely to be forming stars. This shows the difference between red and blue galaxies.","lesson":["Every galaxy has an expected amount of star formation for its mass. When a galaxy has a lower star formation rate, it is being quenched. As mentioned earlier in the program, galaxies need cold gas to form stars, so quenching mechanisms are ways this gas is stabilized or heated up, making it unusable for star formation.","Discuss an AGN as a giant leaf blower at the center of the galaxy, which heats gas and blows it out of the galaxy. Also explain that when galaxies collide, gas is pressurized, causing a period of rapid star formation that uses up gas reserves quickly. Use the metaphor of throwing two bowls of soup together: the liquid is the gas and the croutons are stars. The liquid is much more likely to collide than the occasional crouton, just as gas collides in a starburst.","Finally, explain ram pressure stripping, which happens when a galaxy moves quickly through its surroundings, creating a cosmic wind and a drag force known as ram pressure. Clouds of gas are caught in this wind and stripped away. Think about sticking your hand out the window of a moving car: the air pushes your hand back, just as ram pressure pushes gas out of a galaxy. When observed, these are often called jellyfish galaxies.","Newly formed stars appear blue, so blue stars show that a galaxy is still forming stars. Once a galaxy is quenched, most of these blue stars die out, and only the older red stars remain."],"act":{"name":"Quenching Dice Galaxy","intro":"Students build a spiral galaxy covered in blue beads, then roll a die that matches different quenching mechanisms. Each mechanism replaces some blue beads with red beads, showing how quenched galaxies turn red.","link":["",""],"group":"3–4 students per poster","time":"About 20 minutes","parts":[["Part 1: Build the Galaxy",["Draw a thick spiral on the poster to show the galaxy. Draw a dot in the middle and label it “Bulge.”","Place the 20 blue beads evenly along the spiral. Each blue bead stands for young, hot blue stars, so right now the galaxy is still forming stars."]],["Part 2: Roll for Quenching",["Students take turns rolling the die and looking up what happens in the dice key below.","Follow the instructions for that roll by swapping blue beads for red beads (or red back to blue). Red beads stand for older red stars that are left once new stars stop forming.","Record each roll: the number rolled, the mechanism, and how many blue beads are left.","Keep rolling until fewer than 5 blue beads are left. At that point the galaxy is quenched.","Compare with other groups: whose galaxy quenched fastest, and which rolls did the most damage?"]]],"key":["Dice Key",["1 - AGN outburst: the black hole at the center heats gas and blows it out of the galaxy. Replace 5 blue beads with red.","2 - Galaxy merger: gas crashes together, makes a burst of new stars, and gets used up fast. Replace 6 blue beads with red.","3 - Ram pressure stripping: the galaxy speeds through a cluster's hot gas, which strips gas from its outer edge. Replace 4 blue beads on the outside of the spiral with red.","4 - Starvation: the galaxy is cut off from new gas and slowly runs out. Replace 2 blue beads with red.","5 - Bulge stabilizes gas: the central bulge keeps gas from collapsing into stars. Replace the 2 blue beads closest to the bulge with red.","6 - Fresh gas flows in: new cold gas reaches the galaxy, like a zombie galaxy coming back to life. Swap 1 red bead on the outer edge back to blue (if there are no red beads yet, nothing changes)."]]},"case":"Galaxies with moderate masses were observed to restart star formation after being quenched and quiescent. These zombie galaxies are believed to be more common than observed, because observational bias often overlooks galaxies that show signs of rejuvenation. Some of these galaxies seem to be napping: they pause star formation temporarily, then start up again.","wrap":{"text":"","link":["",""]}},"myst":[["Zombie galaxies","Can a galaxy that stopped forming stars come back to life? Massive galaxies quenched by black hole outflows almost never do, but middle-sized galaxies can restart weakly in their outer edges. Telescopes may be missing it, so no one knows how common it is."]],"checks":["What kind of gas forms stars?","Name and describe two quenching mechanisms. (It is okay if students struggle with this part, since they are yet to learn about mergers and galaxy-galaxy interactions.)","Why does a quenched galaxy appear red?"],"mat":"Small poster board, markers, 20 blue beads, about 20 red beads, one die, a sheet of paper to record rolls"},{"title":"Mergers and What Comes Next","short":"Collision clues and life after quenching","lede":"Galaxy collisions leave visible clues, connect to star formation and quenching, and galaxies keep changing even after they stop forming stars.","plan":{"file":{"url":"assets/day4-slideshow.pdf","type":"application/pdf","name":"Mergers and What Comes Next Day 4.pdf"},"link":"https://canva.link/arz0ut0rte1nezt"},"targets":["I can identify tidal arms, tidal streams and shells as evidence of past mergers.","I can put the stages of a galaxy collision in order.","I can explain how quenched galaxies keep growing and changing.","I can pick out galaxies that don't fit the standard model and explain why."],"vocab":["Merger","Major Merger","Minor Merger","Tidal Arm","Tidal Stream","Shell","Starburst","Post-Starburst"],"lp":{"hook":"Hook the students by showing an image of colliding galaxies and asking what happens next.","lesson":["Explain galaxy mergers as interactions that happen when the gravity of galaxies pulls them closer together. We can tell if a galaxy has gone through a merger by its merger morphologies. Major mergers are shown by tidal arms, while satellite mergers lead to tidal streams and shell galaxies. Mergers can even turn colliding spiral galaxies into ellipticals with more prominent bulges.","Next, explain that galaxies become quiescent once they are quenched, meaning they are not forming stars. However, these galaxies keep growing through mergers. So, for now, quenching is not the final stage of galaxy evolution."],"act":{"name":"Galaxy Collision Stages","intro":"Students make two string-model galaxies, move them through the stages of a collision, and match each stage to cards that show collision morphologies.","link":["",""],"group":"3–4 students per poster","time":"About 20 minutes","parts":[["Part 1: Build Two Galaxies",["Curl each piece of string into a small spiral to make two galaxies. Using two colors makes it easy to see which stars came from which galaxy.","Place the beads on the galaxies.","Divide the poster into four panels in a row and label them: Approach, First Pass, Second Pass, Merged. Leave a small corner open for a bonus panel."]],["Part 2: Run the Collision",["Approach: place both spirals in the first panel, a little apart and still neat. Trace around them with a marker.","First Pass: slide the galaxies closer in the next panel and pull the outer loops of string into curved tidal arms reaching toward and away from each other. Trace the new shape.","Second Pass: overlap the centers and stretch long tails of string out to the sides. Trace it.","Merged: bunch both strings into one round blob in the last panel. The two spirals are now one elliptical galaxy.","Bonus corner: have a tiny string galaxy fall into a big one to show a satellite merger. Leave thin streams or curved shells around the big galaxy."]],["Part 3: Match the Morphologies",["Match each morphology card to the panel it fits best and glue it underneath (for example, tidal arms under First Pass, an elliptical under Merged, and tidal streams or shells in the bonus corner).","Under each panel, write one short sentence on what is happening to the gas and stars (gas pushed to the center, a burst of new stars, star formation slowing down).","Compare with another group. Did they match the cards the same way? Talk through any differences."]]],"key":["",[]]},"case":"Galaxy mergers push gas into the center of the galaxy. What else is at the center? The supermassive black hole, or AGN. As mentioned earlier, an AGN feeds on an influx of gas and other matter, so in theory a merger should increase AGN activity. But studies like one by Alexander J. Gordon observed no difference between galaxies that had merged and galaxies that hadn't. What happens to galaxies after quenching, as they keep interacting with their environment? Scientists predict that eventually all galaxies will lose their gas and slowly fade as their stars get older, but this claim is still unsupported.","wrap":{"text":"Answer and discuss questions about the punchcard, then have students take the post-program survey.","link":["Post Program Survey","https://docs.google.com/forms/d/e/1FAIpQLSdms6gvGh8Ntz9Qj3w_UT0cS6E9xCf4eFKnOM7eblQY9P36LA/viewform?usp=publish-editor"]}},"myst":[["Do mergers fuel black holes?","Mergers should push gas toward a galaxy's center, but one study found merging galaxies had about the same black hole activity as galaxies that weren't merging."],["What happens next?","Why do some quenched galaxies keep growing, and how will their shapes keep changing?"]],"checks":["What clue shows that a galaxy had a major merger?","Now that you've learned about galactic collisions, how has your understanding of star quenching changed?","Is there a set end to galaxy evolution?"],"mat":"Small poster board, markers, two pieces of string (different colors if possible), tape, a few beads for stars, collision morphology cards (tidal arms, tidal streams, shell galaxy, spiral with a large bulge, elliptical galaxy, written on small pieces of paper), glue stick"}],"punch":{"lede":"The punchcard tracks the different topics and mysteries explored throughout the course. Preview it here, or open the live design to edit and print it.","note":"Print the punchcard on 5x7 inch cardstock to best fit a traditional hole puncher.","file":{"url":"assets/punchcard.png","type":"image/png","name":"Galaxy Detectives punchcard.png"},"link":"https://canva.link/hlzubiddoxrqp73"},"mats":{"lede":"Enter your class size. Quantities and prices can be edited; prices shown are rough estimates to replace with real quotes.","items":[["Punchcards (5x7 Cardstock)","1–4","student",1,0.25],["Craft Hole Punches","1–4","class",4,5],["Small Poster Boards","1–4","group",4,1.5],["Markers (Set)","1–4","group",1,5],["Marbles (Different Sizes)","1","group",4,0.1],["Modeling Clay Sticks","1","group",4,0.5],["Galaxy Card Set (Color Print)","2","group",1,4],["Tape (Roll)","2, 4","group",1,2],["Blue Beads","3, 4","group",30,0.03],["Red Beads","3","group",20,0.03],["Dice","3","group",1,0.5],["Paper to Record Rolls","3","group",1,0.05],["String (Yards)","4","group",2,0.15],["Collision Morphology Cards (Paper)","4","group",1,0.1],["Glue Sticks","4","group",1,1]]},"src":{"lede":"The research articles and image databases behind each lesson.","articles":[["Gordon, Alexander J., et al. \"Linking Enhanced Star Formation and Quenching to Faint Tidal Features in Galaxies.\" Monthly Notices of the Royal Astronomical Society, 2025. Day 4.",""],["Mould, Jeremy. \"Accelerating Massive Galaxy Formation with Primordial Black Hole Seed Nuclei.\" The Astronomical Journal, 2026. Day 1.",""],["Sil'chenko, O. K. \"The Origin of Morphological Types of Galaxies.\" Uspekhi Fizicheskikh Nauk, 2026. Days 1–2.",""],["Whitaker, Katherine E., and Rachel Bezanson. \"Quenching of Star Formation in Massive Galaxies.\" Annual Review of Astronomy and Astrophysics, vol. 64, 2026. Days 3–4.","https://arxiv.org/pdf/2606.12156"],["Zarattini, S., and J. A. L. Aguerri. \"Galaxy Transformation across the Cosmic Web.\" Astronomy & Astrophysics, vol. 698, 2025. Day 2.","https://www.aanda.org/articles/aa/pdf/2025/06/aa53053-24.pdf"]],"dbs":[["Webb Telescope Images","https://webbtelescope.org/images"],["Hubble Telescope Images","https://science.nasa.gov/mission/hubble/multimedia/hubble-images/"],["Vera Rubin Telescope Images","https://rubinobservatory.org/gallery"],["NASA Scientific Visualization Studio","https://svs.gsfc.nasa.gov"],["Galaxy Zoo","https://www.zooniverse.org/projects/zookeeper/galaxy-zoo"]]}}</script><script id="app">
+{
+const ORIG=document.getElementById("gd-data").textContent;
+/* every page has a background photo record, even in versions saved before photos existed */
+const norm=d=>{d.heroes=d.heroes||{};for(const [id] of pages)d.heroes[id]=Object.assign({img:"",alt:"",credit:""},d.heroes[id]||{});return d};
+let D;
+let edit=false,canSave=false,art=null,ro=null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?esc(u):"";
+const safeFile=u=>/^(https:\/\/|\/_blob\/|assets\/)/.test(u||"")?esc(u):"";
+const getP=p=>p.split(".").reduce((o,k)=>o?.[k],D);
+const setP=(p,v)=>{const ks=p.split(".");const last=ks.pop();const o=ks.reduce((o,k)=>o[k],D);o[last]=v};
+const ce=()=>edit?' contenteditable="plaintext-only" spellcheck="true"':"";
+const T=(p,tag="span",cls="")=>`<${tag}${cls?` class="${cls}"`:""} data-p="${p}"${ce()}>${esc(getP(p))}</${tag}>`;
+const del=p=>edit?`<button class="del" data-del="${p}" aria-label="Remove">×</button>`:"";
+const add=(p,tpl,label="Add")=>edit?`<button class="add" data-add="${p}" data-t='${esc(JSON.stringify(tpl))}'>+ ${label}</button>`:"";
+const list=(p,tag="ul",tpl="New item")=>`<${tag}>${getP(p).map((_,i)=>`<li>${T(p+"."+i)}${del(p+"."+i)}</li>`).join("")}</${tag}>${add(p,tpl)}`;
+
+const pages=[["home","Home"],["syllabus","Syllabus"],["day-1","Day 1"],["day-2","Day 2"],["day-3","Day 3"],["day-4","Day 4"],["punchcard","Punchcard"],["materials","Materials"],["sources","Sources"]];
+D=norm(JSON.parse(ORIG));
+
+/* the photo banner at the top of every page: photo, title over it, credit, and an upload control in edit mode */
+const banner=(k,inner,cls="hero page")=>{const h=D.heroes[k],u=safeFile(h.img);
+  const credit=edit?`<p class="credit">Photo credit: ${T(`heroes.${k}.credit`)}</p>`:h.credit?`<p class="credit">${esc(h.credit)}</p>`:"";
+  const up=edit?`<label class="hup">${u?"Replace background photo":"Add a background photo"}<input type="file" accept="image/*" data-hero="${k}">${u?`<button class="del" data-hclr="${k}">Remove</button>`:""}<span data-hmsg="${k}"></span></label>`:"";
+  return `<section class="${cls}">${u?`<img src="${u}" alt="${esc(h.alt||h.credit||"")}"${/^\d{1,3}% \d{1,3}%$/.test(h.pos||"")?` style="object-position:${h.pos}"`:""}>`:""}<div class="hero-in">${inner}</div>${credit}${up}</section>`};
+
+/* which service a link points to, so the button can say where it opens */
+const svc=u=>{let h="",p="";try{const x=new URL(u);h=x.hostname;p=x.pathname}catch(e){return ["Link","Open link"]}
+  if(/(^|\.)canva\.com$|(^|\.)canva\.site$/.test(h))return ["Canva","Open in Canva"];
+  if(h==="docs.google.com"){if(p.startsWith("/presentation"))return ["Google Slides","Open in Google Slides"];if(p.startsWith("/spreadsheets"))return ["Google Sheets","Open in Google Sheets"];return ["Google Docs","Open in Google Docs"]}
+  if(h==="drive.google.com")return ["Google Drive","Open in Google Drive"];
+  return ["Link","Open link"]};
+
+/* a file slot: uploaded preview on the left, live Google/Canva link on the right */
+const slot=(p,title,what)=>{const s=getP(p)||{},f=s.file||{},url=safeFile(f.url),link=safe(s.link),type=f.type||"";
+  const isImg=/^image\//.test(type),isPdf=type==="application/pdf"||/\.pdf$/i.test(f.name||"");
+  let prev;
+  if(url&&isImg)prev=`<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${esc(title)} preview" class="pimg"></a>`;
+  else if(url&&isPdf)prev=`<div class="pdf" data-pdf="${url}" role="document" aria-label="${esc(title)} PDF"><p class="note" style="margin:0;padding:20px;color:#333">Loading the PDF…</p></div>`;
+  else if(url)prev=`<div class="pempty"><p style="margin:0">${esc(f.name||"File")} is attached.</p></div>`;
+  else prev=`<div class="pempty">${edit?`Upload a PDF or image of the ${esc(what)} to preview it here.`:`The ${esc(what)} preview is coming soon.`}</div>`;
+  const fileRow=url?`<div class="fname"><span>${esc(f.name||"Uploaded file")}</span><a class="btn sec" href="${url}" target="_blank" rel="noopener">Open full size</a></div>`:"";
+  const up=edit?`<label class="up">${url?"Replace file":"Upload a file"} (PDF or image)<input type="file" data-up="${p}" accept="image/*,application/pdf"></label>${url?`<button class="del" data-clr="${p}" style="margin:8px 0 0">Remove file</button>`:""}<p class="note" data-msg="${p}" style="margin:8px 0 0"></p>`:"";
+  const [name,btn]=svc(s.link||"");
+  const right=edit?`<h3>Live Document Link</h3><label>Paste a Google Docs, Google Slides or Canva share link<input class="linkin" type="url" inputmode="url" placeholder="https://docs.google.com/… or https://www.canva.com/…" data-link="${p}" value="${esc(s.link||"")}"></label><p class="note" style="margin:10px 0 0">Google: Share, set General access to "Anyone with the link", then Copy link. Canva: Share, then Copy link (or Public view link).</p>`
+    :link?`<h3>Open the Live ${esc(what.replace(/\b\w/g,c=>c.toUpperCase()))}</h3><span class="svc">${esc(name)}</span><p><a class="btn" href="${link}" target="_blank" rel="noopener">${esc(btn)}</a></p><p class="note" style="margin:0">Opens in a new tab, where you can read, copy or print the latest version.</p>`
+    :`<h3>Open the Live ${esc(what.replace(/\b\w/g,c=>c.toUpperCase()))}</h3><p class="note" style="margin:0">The Google Docs or Canva link will appear here.</p>`;
+  return `<div class="slot"><div class="card prev">${prev}${fileRow}${up}</div><div class="card">${right}</div></div>`};
+
+$("#shell").innerHTML=`<header><div class="bar"><a class="brand" href="#home" aria-label="Galaxy Detectives home"><img src="assets/logo.png" alt="Galaxy Detectives"></a><nav id="nav">${pages.map(([id,t])=>`<a href="#${id}" data-pg="${id}">${t}</a>`).join("")}</nav><button class="ghost" id="editbtn" hidden>Edit site</button></div></header><main id="main"></main><footer class="band"><div class="wrap" id="foot"></div></footer><div id="editbar" hidden><div class="wrap"><p id="emsg">Editing. Click outlined text to change it, upload files, paste links, then save.</p><button class="ghost" id="cancel">Discard changes</button><button id="save">Save changes</button></div></div>`;
+const main=$("#main");
+
+const home=()=>`${banner("home",`${T("home.title","h1")}${T("home.lede","span","lede")}`,"hero")}
+<section class="band"><div class="wrap">
+<div class="stages" style="margin-top:0">${D.days.map((d,i)=>{const inner=`<b>Day ${i+1}</b>${T(`days.${i}.title`)}<small>${T(`days.${i}.short`)}</small>`;return edit?`<div class="stage">${inner}</div>`:`<a class="stage" href="#day-${i+1}">${inner}</a>`}).join("")}</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>${T("home.howTitle","h2")}${D.home.how.map((_,i)=>`<p>${T("home.how."+i)}${del("home.how."+i)}</p>`).join("")}${add("home.how","New paragraph","Add paragraph")}</div>
+<div><div class="card"><h3>Each Day</h3>${list("home.each","ol","New step")}<p class="note" style="margin:12px 0 0">${T("home.colorNote")}</p></div></div>
+</div></section>`;
+
+/* every document slot in one place, with whether it has a file and a link yet */
+const allSlots=()=>[["Syllabus","#syllabus",D.syl],...D.days.map((d,i)=>[`Day ${i+1} lesson plan`,`#day-${i+1}`,d.plan]),["Punchcard","#punchcard",D.punch]];
+const filesCard=()=>`<div class="card"><h3>Program Documents</h3><div class="scroll"><table><thead><tr><th>Document</th><th>File</th><th>Live Link</th></tr></thead><tbody>${allSlots().map(([n,h,s])=>{const l=safe(s?.link);return `<tr><td><a href="${h}">${n}</a></td><td class="${s?.file?.url?"ok":"miss"}">${s?.file?.url?"Uploaded":"Not yet"}</td><td>${l?`<a href="${l}" target="_blank" rel="noopener">${esc(svc(s.link)[0])}</a>`:`<span class="miss">Not yet</span>`}</td></tr>`}).join("")}</tbody></table></div></div>`;
+
+const syllabus=()=>`${banner("syllabus",`<div class="wrap"><h1>Program Syllabus</h1>${T("syl.lede","span","lede")}</div>`)}
+<section class="band"><div class="wrap">
+<div>${slot("syl","Syllabus","syllabus")}</div>
+</div></section>`;
+
+/* the lesson plan on each day page: hook, slides lesson, activity, case study, wrap up */
+const has=v=>edit||(Array.isArray(v)?v.length>0:!!v);
+const lpLink=(p,l)=>{const u=safe(l[1]);return edit?`<p class="url">Button text: ${T(p+".0")}<br>Link: ${T(p+".1")}</p>`:u&&l[0]?`<p><a class="btn" href="${u}" target="_blank" rel="noopener">${esc(l[0])}</a></p>`:""};
+const lpMain=(b,d)=>{const L=d.lp;if(!L)return "";const p=b+".lp",A=L.act,a=p+".act";let n=0;
+  const steps=(sp,arr)=>{const st=n+1;const li=arr.map((s,j)=>{n++;const q=sp+"."+j;return Array.isArray(s)?`<li>${T(q+".0")}${del(q)}<ul>${s[1].map((_,k)=>`<li>${T(q+".1."+k)}${del(q+".1."+k)}</li>`).join("")}</ul></li>`:`<li>${T(q)}${del(q)}</li>`}).join("");return `<ol start="${st}">${li}</ol>${add(sp,"New step","Add step")}`};
+  return `<h2>Hook</h2><p>${T(p+".hook")}</p>
+<h2>Slides Lesson</h2>${L.lesson.map((_,j)=>`<p>${T(p+".lesson."+j)}${del(p+".lesson."+j)}</p>`).join("")}${add(p+".lesson","New paragraph","Add paragraph")}
+<h2>Activity</h2>${has(A.name)?T(a+".name","h3","actname"):""}<p>${T(a+".intro")}</p>${lpLink(a+".link",A.link)}
+<dl class="meta"><div><dt>Group size</dt><dd>${T(a+".group")}</dd></div><div><dt>Time</dt><dd>${T(a+".time")}</dd></div><div class="wide"><dt>Materials (per group)</dt><dd>${T(b+".mat")} <a href="#materials" class="note">Calculate amounts for your class</a></dd></div></dl>
+${A.parts.map((_,k)=>`${T(a+".parts."+k+".0","h3")}${steps(a+".parts."+k+".1",A.parts[k][1])}`).join("")}
+${has(A.key[1])?`<div class="card key">${T(a+".key.0","h3")}<ul>${A.key[1].map((_,j)=>`<li>${T(a+".key.1."+j)}${del(a+".key.1."+j)}</li>`).join("")}</ul>${add(a+".key.1","New roll","Add roll")}</div>`:""}
+<h2>Case Study</h2><p>${T(p+".case")}</p>`};
+const lpWrap=(b,d)=>{const W=d.lp&&d.lp.wrap;if(!W||!(has(W.text)))return "";const w=b+".lp.wrap";return `<h2>Wrap Up</h2><p>${T(w+".text")}</p>${lpLink(w+".link",W.link)}`};
+
+const day=n=>{const i=n-1,d=D.days[i],b=`days.${i}`;return `${banner(`day-${n}`,`<div class="wrap"><span class="kicker">Day ${n} of ${D.days.length}</span>${T(b+".title","h1")}${T(b+".lede","span","lede")}</div>`)}
+<section class="band"><div class="wrap"><h2>Slideshow of the Day</h2>${slot(b+".plan",`Day ${n} slideshow`,"slideshow")}</div></section>
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div class="lp">${lpMain(b,d)}
+<h2>Mysteries</h2>${d.myst.map((m,j)=>`<div class="myst${m[2]?" bonus":""}">${T(`${b}.myst.${j}.0`,"b")}${del(`${b}.myst.${j}`)}<p style="margin:4px 0 0">${T(`${b}.myst.${j}.1`)}</p></div>`).join("")}${add(b+".myst",["New mystery","What scientists know and don't know"],"Add mystery")}${lpWrap(b,d)}</div>
+<div><div class="card"><h3>Learning Targets</h3>${list(b+".targets","ul","I can …")}</div>
+<div class="card"><h3>Key Vocabulary</h3><div class="chips">${d.vocab.map((_,j)=>`<span class="chip">${T(`${b}.vocab.${j}`)}${del(`${b}.vocab.${j}`)}</span>`).join("")}</div>${add(b+".vocab","new word","Add word")}</div>
+<div class="card"><h3>Checkpoint Questions</h3>${list(b+".checks","ol","New question?")}</div></div>
+</div></section>`};
+
+const punch=()=>`${banner("punchcard",`<div class="wrap"><h1>Detective Punchcard</h1>${T("punch.lede","span","lede")}</div>`)}
+<section class="band"><div class="wrap">
+<div>${slot("punch","Detective Punchcard","punchcard")}</div>
+<p class="note" style="margin:16px 0 0;max-width:70ch">${T("punch.note")}</p>
+</div></section>`;
+
+const mats=()=>`${banner("materials",`<div class="wrap"><h1>Materials Calculator</h1>${T("mats.lede","span","lede")}</div>`)}
+<section class="band"><div class="wrap">
+<div class="calc"><div><div class="inputs"><label for="stu">Students<input id="stu" type="number" min="1" value="24"></label><label for="grp">Students per group<input id="grp" type="number" min="1" value="4"></label></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Day</th><th>Per</th><th>Qty Each</th><th>Unit Price</th><th>Need</th><th>Cost</th></tr></thead><tbody id="rows"></tbody></table></div>${add("mats.items",["New item","1","group",1,1],"Add item")}</div>
+<div class="card total"><h3>Estimated Total</h3><div class="big num" id="tot">$0</div><p class="note num" id="per" style="margin:8px 0 0"></p><p class="note num" id="groups" style="margin:4px 0 0"></p>${edit?`<p class="note" style="margin:10px 0 0">In edit mode, quantities and prices you change become the saved defaults.</p>`:`<button class="ghost" id="mreset" style="margin-top:14px">Reset to defaults</button>`}</div></div>
+</div></section>`;
+
+const src=()=>`${banner("sources",`<div class="wrap"><h1>Sources</h1>${T("src.lede","span","lede")}</div>`)}
+<section class="band"><div class="wrap cols"><div>
+<h2>Research Articles</h2><ul>${D.src.articles.map((a,i)=>{const b=`src.articles.${i}`,u=safe(a[1]);return `<li>${T(b+".0")}${!edit&&u?` <a href="${u}">Link</a>`:""}${del(b)}${edit?`<br><span class="url">Link: ${T(b+".1")}</span>`:""}</li>`}).join("")}</ul>${add("src.articles",["Author. \"Title.\" Journal, year.","https://"],"Add article")}</div>
+<div><div class="card"><h3>Image Databases</h3><ul>${D.src.dbs.map((x,i)=>{const b=`src.dbs.${i}`,u=safe(x[1]);return `<li>${edit?`${T(b+".0")}${del(b)}<br><span class="url">Link: ${T(b+".1")}</span>`:u?`<a href="${u}">${esc(x[0])}</a>`:esc(x[0])}</li>`}).join("")}</ul>${add("src.dbs",["New database","https://"],"Add database")}</div></div>
+</div></section>`;
+
+function drawLife(){
+  const s=$("#life");if(!s)return;
+  const W=s.clientWidth,H=s.clientHeight;let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  let o="";for(let i=0;i<140;i++)o+=`<circle cx="${r()*W}" cy="${r()*H}" r="${r()*1.2+.3}" fill="#fff" opacity="${r()*.6+.2}"/>`;
+  const cy=H*.5,sc=Math.min(H*.34,W*.1);
+  const gal=(x,col,arms,sq,n)=>{let g="";for(let i=0;i<n;i++){const t=r()*4.2,a=t+(i%arms)*2*Math.PI/arms,rr=sc*(.12+t/4.6)+r()*sc*.12;g+=`<circle cx="${(x+Math.cos(a)*rr).toFixed(1)}" cy="${(cy+Math.sin(a)*rr*sq).toFixed(1)}" r="${(r()*1.6+.6).toFixed(1)}" fill="${col}" opacity="${(.4+r()*.6).toFixed(2)}"/>`}return g+`<circle cx="${x}" cy="${cy}" r="${sc*.16}" fill="#fff" opacity=".85"/>`};
+  const ell=(x,n)=>{let g="";for(let i=0;i<n;i++){const a=r()*6.28,rr=Math.sqrt(r())*sc*.95;g+=`<circle cx="${(x+Math.cos(a)*rr*1.2).toFixed(1)}" cy="${(cy+Math.sin(a)*rr*.8).toFixed(1)}" r="${(r()*1.6+.5).toFixed(1)}" fill="#ff7a6b" opacity="${(.3+r()*.6).toFixed(2)}"/>`}return g+`<ellipse cx="${x}" cy="${cy}" rx="${sc*.3}" ry="${sc*.22}" fill="#ffd1c9" opacity=".8"/>`};
+  const xs=[W*.13,W*.38,W*.62,W*.87];
+  o+=`<path d="M${xs[0]+sc} ${cy} L${xs[3]-sc*1.2} ${cy}" stroke="#2a3160" stroke-width="2" stroke-dasharray="4 8"/>`;
+  o+=gal(xs[0],"#6f9bff",2,.45,320)+gal(xs[1],"#8aaeff",2,.7,260)+gal(xs[2]-sc*.35,"#9db3ff",2,.6,170)+gal(xs[2]+sc*.35,"#ff9a8c",3,.5,140)+ell(xs[3],380);
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${o}</svg>`;
+}
+
+/* PDFs are drawn page by page with pdf.js: the browser's own PDF viewer does not run inside the artifact frame */
+const PJ="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let pdfLib=null;const pdfBufs={};
+const loadScript=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t)});
+const getPdfLib=()=>pdfLib||(pdfLib=loadScript(PJ+"pdf.min.js").then(()=>loadScript(PJ+"pdf.worker.min.js")).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+"pdf.worker.min.js";return window.pdfjsLib}));
+async function renderPdfs(){
+  for(const el of document.querySelectorAll("[data-pdf]")){
+    const u=el.dataset.pdf;
+    try{
+      const lib=await getPdfLib();
+      if(!pdfBufs[u]){const r=await fetch(u);if(!r.ok)throw new Error("fetch "+r.status);pdfBufs[u]=await r.arrayBuffer()}
+      const doc=await lib.getDocument({data:new Uint8Array(pdfBufs[u].slice(0)),isEvalSupported:false}).promise;
+      if(!el.isConnected)return;
+      el.innerHTML="";
+      const w=Math.max(300,el.clientWidth-20),dpr=Math.min(2,window.devicePixelRatio||1);
+      for(let i=1;i<=doc.numPages;i++){
+        const page=await doc.getPage(i),v1=page.getViewport({scale:1}),vp=page.getViewport({scale:w/v1.width*dpr});
+        const c=document.createElement("canvas");c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);c.setAttribute("aria-label","Page "+i+" of "+doc.numPages);
+        el.appendChild(c);
+        await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+        if(!el.isConnected)return;
+      }
+    }catch(e){console.warn("pdf preview",e);if(el.isConnected)el.innerHTML='<p class="note" style="margin:0;padding:20px;color:#333">The preview couldn\'t load here. Use Open full size below.</p>'}
+  }
+}
+
+function bindSlots(){
+  if(!edit)return;
+  document.querySelectorAll("[data-up]").forEach(f=>f.onchange=async()=>{
+    const p=f.dataset.up,file=f.files[0],msg=document.querySelector(`[data-msg="${p}"]`);if(!file)return;
+    msg.textContent="Uploading…";
+    try{
+      const assets=await window.claude?.use?.("assets");
+      if(!assets){msg.textContent="Uploading isn't available in this view.";return}
+      const r=await assets.upload(file);
+      getP(p).file={url:r.url,type:r.contentType||file.type,name:file.name};route();
+      const m=document.querySelector(`[data-msg="${p}"]`);if(m)m.textContent="Uploaded. Click Save changes to keep it.";
+    }catch(e){msg.textContent=e?.code==="too_large"?"That file is too large (32 MB limit).":"Upload didn't work. Try again."}
+  });
+  document.querySelectorAll("[data-clr]").forEach(b=>b.onclick=()=>{getP(b.dataset.clr).file={};route()});
+  document.querySelectorAll("[data-hero]").forEach(f=>f.onchange=async()=>{
+    const k=f.dataset.hero,file=f.files[0],msg=document.querySelector(`[data-hmsg="${k}"]`);if(!file)return;
+    msg.textContent="Uploading…";
+    try{
+      const assets=await window.claude?.use?.("assets");
+      if(!assets){msg.textContent="Uploading isn't available in this view.";return}
+      const r=await assets.upload(file);
+      D.heroes[k].img=r.url;D.heroes[k].alt="";route();
+      const m=document.querySelector(`[data-hmsg="${k}"]`);if(m)m.textContent="Uploaded. Save changes to keep it.";
+    }catch(e){msg.textContent=e?.code==="too_large"?"That photo is too large (32 MB limit).":"Upload didn't work. Try again."}
+  });
+  document.querySelectorAll("[data-hclr]").forEach(b=>b.onclick=e=>{e.preventDefault();D.heroes[b.dataset.hclr].img="";route()});
+  document.querySelectorAll("[data-link]").forEach(i=>i.oninput=()=>{getP(i.dataset.link).link=i.value.trim()});
+}
+
+function bindCalc(){
+  let data=edit?D.mats.items:D.mats.items.map(i=>[...i]);
+  const money=v=>"$"+v.toFixed(2);
+  const calc=()=>{
+    const st=Math.max(1,parseInt($("#stu").value)||1),gs=Math.max(1,parseInt($("#grp").value)||1),g=Math.ceil(st/gs);let tot=0;
+    data.forEach((it,i)=>{const mult=it[2]==="student"?st:it[2]==="group"?g:1;const need=Math.ceil(it[3]*mult),c=need*it[4];tot+=c;$("#n"+i).textContent=need;$("#c"+i).textContent=money(c)});
+    $("#tot").textContent=money(tot);$("#per").textContent=money(tot/st)+" per student";$("#groups").textContent=g+" groups of up to "+gs;
+  };
+  const render=()=>{
+    $("#rows").innerHTML=data.map((it,i)=>`<tr><td data-l="Item">${edit?T(`mats.items.${i}.0`)+del(`mats.items.${i}`):esc(it[0])}</td><td data-l="Day" class="num">${edit?T(`mats.items.${i}.1`):esc(it[1])}</td><td data-l="Per"><select id="per${i}" data-i="${i}" data-f="2">${["student","group","class"].map(o=>`<option${o===it[2]?" selected":""}>${o}</option>`).join("")}</select></td><td data-l="Qty each"><input id="q${i}" type="number" min="0" step="1" value="${esc(it[3])}" data-i="${i}" data-f="3"></td><td data-l="Unit price"><input id="p${i}" type="number" min="0" step="0.01" value="${esc(it[4])}" data-i="${i}" data-f="4"></td><td data-l="Need" class="num" id="n${i}"></td><td data-l="Cost" class="num" id="c${i}"></td></tr>`).join("");
+    document.querySelectorAll("#rows input,#rows select").forEach(el=>el.oninput=()=>{data[el.dataset.i][el.dataset.f]=el.tagName==="SELECT"?el.value:Math.max(0,parseFloat(el.value)||0);calc()});
+    calc();
+  };
+  $("#stu").oninput=calc;$("#grp").oninput=calc;
+  const mr=$("#mreset");if(mr)mr.onclick=()=>{data=D.mats.items.map(i=>[...i]);$("#stu").value=24;$("#grp").value=4;render()};
+  render();
+}
+
+function route(){
+  let id=(location.hash||"#home").slice(1);if(!pages.some(p=>p[0]===id))id="home";
+  if(ro){ro.disconnect();ro=null}
+  main.innerHTML=id==="home"?home():id==="syllabus"?syllabus():id.startsWith("day-")?day(+id.slice(4)):id==="punchcard"?punch():id==="materials"?mats():src();
+  $("#foot").innerHTML=T("footer");
+  document.body.classList.toggle("editing",edit);
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.pg===id));
+  bindSlots();
+  renderPdfs();
+  if(id==="materials")bindCalc();
+}
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+
+document.addEventListener("input",e=>{const p=e.target.dataset?.p;if(edit&&p)setP(p,e.target.textContent)});
+document.addEventListener("keydown",e=>{if(edit&&e.key==="Enter"&&e.target.dataset?.p&&!e.target.matches("p [data-p],.lede,td [data-p]"))e.preventDefault()});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]"),d=e.target.closest("[data-del]");
+  if(a){getP(a.dataset.add).push(JSON.parse(a.dataset.t));route()}
+  if(d){const ks=d.dataset.del.split(".");const i=+ks.pop();getP(ks.join(".")).splice(i,1);route()}
+});
+
+const setEdit=v=>{edit=v;$("#editbar").hidden=!v;$("#editbtn").hidden=v||!canSave;route()};
+$("#editbtn").onclick=()=>setEdit(true);
+$("#cancel").onclick=()=>{D=norm(JSON.parse(ORIG));setEdit(false)};
+
+function buildDoc(){
+  const reset=document.head.querySelector("style")?.textContent||":root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}";
+  const head=`<title>${esc(document.title||"Galaxy Detectives Hub")}</title>${document.querySelector('meta[name="claude:search"]').outerHTML}<meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">`;
+  const json=JSON.stringify(D).replace(/</g,"\\u003c");
+  return `<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>${reset}</style></head><body>${head}<style id="css">${$("#css").textContent}</style><div id="shell"><p style="padding:24px">Loading Galaxy Detectives…</p></div><script type="application/json" id="gd-data">${json}<\/script><script id="app">${$("#app").textContent}<\/script></body></html>`;
+}
+
+$("#save").onclick=async()=>{
+  const b=$("#save");b.disabled=true;b.textContent="Saving…";
+  try{await art.publish(buildDoc());$("#emsg").textContent="Saved. Reloading the new version…"}
+  catch(err){
+    const c=err?.code;b.disabled=false;b.textContent="Save changes";
+    $("#emsg").textContent=c==="conflict"?"Someone saved a newer version first; the page is reloading to it.":c==="not_writer"||c==="not_granted"?"This view is read-only, so changes can't be saved here.":c==="too_large"?"The page is too large to save.":"Saving didn't work. Try again in a moment.";
+  }
+};
+
+route();
+
+(async()=>{
+  try{
+    art=await window.claude?.use?.("artifact");const user=await window.claude?.use?.("user");
+    const ok=user?await user.canEdit():true;
+    if(art&&ok){canSave=true;if(!edit)$("#editbtn").hidden=false}
+  }catch(e){}
+})();
+}
+</script></body></html>
